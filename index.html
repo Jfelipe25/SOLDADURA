@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soldadura</title>
+
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" href="/icon-192.png">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Soldadura">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#111827">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: #000;
+      color: #fff;
+      overflow: hidden;
+    }
+    .splash {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #1f2937, #000);
+      z-index: 10;
+      transition: opacity 0.4s ease;
+    }
+    .splash-logo {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .splash-sub {
+      font-size: 13px;
+      opacity: 0.7;
+      margin-top: 6px;
+    }
+    .loader {
+      margin-top: 18px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,0.16);
+      border-top-color: #ffffff;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div id="splash" class="splash">
+    <div class="splash-logo">SOLDADURA</div>
+    <div class="splash-sub">Gestión de operaciones de soldadura</div>
+    <div class="loader"></div>
+  </div>
+
+  <iframe
+    id="appframe"
+    src="https://www.appsheet.com/start/f2b5a9d5-664b-491d-a01b-0a378af740a1"
+    title="Soldadura">
+  </iframe>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/service-worker.js')
+          .catch(function (err) {
+            console.log('SW no registrado:', err);
+          });
+      });
+    }
+
+    const iframe = document.getElementById('appframe');
+    const splash = document.getElementById('splash');
+
+    iframe.addEventListener('load', () => {
+      setTimeout(() => {
+        if (splash) splash.style.opacity = '0';
+        setTimeout(() => {
+          if (splash && splash.parentNode) {
+            splash.parentNode.removeChild(splash);
+          }
+        }, 400);
+      }, 500);
+    });
+  </script>
+</body>
+</html>
